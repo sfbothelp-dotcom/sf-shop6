@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { font-family: sans-serif; background: #f0f2f5; padding: 10px; }
+        .card { background: white; border-radius: 10px; padding: 15px; margin-bottom: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .price { color: #2ecc71; font-weight: bold; }
+        button { background: #3498db; color: white; border: none; padding: 10px; width: 100%; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h2>🚀 Мой Маркетплейс</h2>
+    
+    <div class="card">
+        <h3>Бот-визитка</h3>
+        <p>Быстрый старт для вашего бизнеса.</p>
+        <p class="price">700 ₽ | 10 $ | 350 ₴</p>
+        <button onclick="sendOrder('Бот-визитка')">Заказать</button>
+    </div>
+
+    <div class="card">
+        <h3>Парсер данных</h3>
+        <p>Сбор информации с сайтов автоматически.</p>
+        <p class="price">7000 ₽ | 90 $ | 3500 ₴</p>
+        <button onclick="sendOrder('Парсер данных')">Заказать</button>
+    </div>
+
+    <script>
+        let tg = window.Telegram.WebApp;
+        tg.expand(); // Развернуть на весь экран
+
+        function sendOrder(item) {
+            tg.sendData(item); // Отправляет название товара обратно в бота
+            tg.close(); // Закрывает окно
+        }
+    </script>
+</body>
+</html>
