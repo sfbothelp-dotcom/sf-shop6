@@ -1,38 +1,161 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketplace</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
-        body { font-family: sans-serif; background: #f0f2f5; padding: 10px; }
-        .card { background: white; border-radius: 10px; padding: 15px; margin-bottom: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-        .price { color: #2ecc71; font-weight: bold; }
-        button { background: #3498db; color: white; border: none; padding: 10px; width: 100%; border-radius: 5px; cursor: pointer; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #111; /* Темный фон */
+            color: white;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        h2 { margin-bottom: 20px; font-weight: 300; color: #aaa; }
+
+        /* Контейнер для карусели */
+        .swiper {
+            width: 100%;
+            padding-top: 50px;
+            padding-bottom: 50px;
+        }
+
+        .swiper-slide {
+            background-position: center;
+            background-size: cover;
+            width: 280px; /* Ширина карточки */
+            height: 380px;
+            background: #222;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border: 1px solid #333;
+            transition: 0.3s;
+            opacity: 0.4; /* Боковые карточки полупрозрачные */
+        }
+
+        /* Эффект для центральной карточки */
+        .swiper-slide-active {
+            opacity: 1;
+            border: 1px solid #0088cc;
+            box-shadow: 0 10px 30px rgba(0, 136, 204, 0.3);
+        }
+
+        .icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 10px rgba(0, 136, 204, 0.5));
+        }
+
+        h3 { margin: 10px 0; font-size: 22px; }
+        p { padding: 0 20px; color: #888; font-size: 14px; min-height: 40px; }
+        
+        .prices {
+            margin: 15px 0;
+            font-size: 14px;
+            color: #2ecc71;
+            font-weight: bold;
+        }
+
+        button {
+            background: #0088cc;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:active { transform: scale(0.9); }
     </style>
 </head>
 <body>
-    <h2>🚀 Мой Маркетплейс</h2>
-    
-    <div class="card">
-        <h3>Бот-визитка</h3>
-        <p>Быстрый старт для вашего бизнеса.</p>
-        <p class="price">700 ₽ | 10 $ | 350 ₴</p>
-        <button onclick="sendOrder('Бот-визитка')">Заказать</button>
+
+    <h2 id="header-title">Мои Услуги</h2>
+
+    <div class="swiper">
+        <div class="swiper-wrapper">
+            
+            <div class="swiper-slide">
+                <div class="icon">🚀</div>
+                <h3>Продажа аккаунтов</h3>
+                <p>Телеграм аккаунты с виртуальными номерами</p>
+                <div class="prices">40-400 ₴ | 60-600 ₽ | 1-9 $</div>
+                <button onclick="sendOrder('Аккаунты')">Купить</button>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="icon">🤖</div>
+                <h3>ИИ-Ассистент</h3>
+                <p>Умный бот на базе ChatGPT/Gemini может работать как асистент</p>
+                <div class="prices">800 ₴ | 2000 ₽ | 22 $</div>
+                <button onclick="sendOrder('ИИ-Бот')">Заказать</button>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="icon">💎</div>
+                <h3>Бот-визитка</h3>
+                <p>Лучшее решение для малого бизнеса</p>
+                <div class="prices">250 ₴ | 600 ₽ | 7 $</div>
+                <button onclick="sendOrder('Визитка')">Заказать</button>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="icon">📦</div>
+                <h3>Бот маркетплейс</h3>
+                <p>Маркет плейс на любую тему и любую реализацию</p>
+                <div class="prices">100-30000 ₴ | 170-55000 ₽ | 4-1000 $</div>
+                <button onclick="sendOrder('Бот макркетплей')">Заказать</button>
+            </div>
+
+        </div>
     </div>
 
-    <div class="card">
-        <h3>Парсер данных</h3>
-        <p>Сбор информации с сайтов автоматически.</p>
-        <p class="price">7000 ₽ | 90 $ | 3500 ₴</p>
-        <button onclick="sendOrder('Парсер данных')">Заказать</button>
-    </div>
-
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script>
         let tg = window.Telegram.WebApp;
-        tg.expand(); // Развернуть на весь экран
+        tg.expand();
+
+        // Инициализация карусели
+        const swiper = new Swiper('.swiper', {
+            effect: 'coverflow', // Эффект 3D листания
+            grabCursor: true,
+            centeredSlides: true,
+            slidesPerView: 'auto',
+            coverflowEffect: {
+                rotate: 0,
+                stretch: 0,
+                depth: 100,
+                modifier: 2.5, // Насколько сильно увеличивать центр
+                slideShadows: false,
+            },
+            loop: true,
+        });
 
         function sendOrder(item) {
-            tg.sendData(item); // Отправляет название товара обратно в бота
-            tg.close(); // Закрывает окно
+            tg.sendData(item);
+        }
+
+        // Если хочешь поменять заголовок страницы через URL или скрипт
+        // Например: index.html?title=Услуги
+        const urlParams = new URLSearchParams(window.location.search);
+        if(urlParams.has('title')) {
+            document.getElementById('header-title').innerText = urlParams.get('title');
         }
     </script>
 </body>
