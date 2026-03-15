@@ -1,161 +1,62 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Marketplace</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>SF Market Web</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            background-color: #111; /* Темный фон */
-            color: white;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            height: 100vh;
-            overflow: hidden;
-        }
-
-        h2 { margin-bottom: 20px; font-weight: 300; color: #aaa; }
-
-        /* Контейнер для карусели */
-        .swiper {
-            width: 100%;
-            padding-top: 50px;
-            padding-bottom: 50px;
-        }
-
-        .swiper-slide {
-            background-position: center;
-            background-size: cover;
-            width: 280px; /* Ширина карточки */
-            height: 380px;
-            background: #222;
-            border-radius: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            border: 1px solid #333;
-            transition: 0.3s;
-            opacity: 0.4; /* Боковые карточки полупрозрачные */
-        }
-
-        /* Эффект для центральной карточки */
-        .swiper-slide-active {
-            opacity: 1;
-            border: 1px solid #0088cc;
-            box-shadow: 0 10px 30px rgba(0, 136, 204, 0.3);
-        }
-
-        .icon {
-            font-size: 60px;
-            margin-bottom: 20px;
-            filter: drop-shadow(0 0 10px rgba(0, 136, 204, 0.5));
-        }
-
-        h3 { margin: 10px 0; font-size: 22px; }
-        p { padding: 0 20px; color: #888; font-size: 14px; min-height: 40px; }
+        :root { --bg: #0f0f0f; --card: #1c1c1c; --text: #ffffff; --btn: #3390ec; }
+        body.light { --bg: #f5f5f5; --card: #ffffff; --text: #000000; --btn: #007aff; }
         
-        .prices {
-            margin: 15px 0;
-            font-size: 14px;
-            color: #2ecc71;
-            font-weight: bold;
+        body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', sans-serif; transition: 0.3s; margin: 0; padding: 10px; }
+        .ad-card { 
+            background: var(--card); border-radius: 15px; padding: 15px; margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2); animation: fadeIn 0.4s ease-out;
         }
-
-        button {
-            background: #0088cc;
-            color: white;
-            border: none;
-            padding: 12px 30px;
-            border-radius: 25px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.2s;
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        
+        button { 
+            background: var(--btn); color: white; border: none; padding: 12px; 
+            border-radius: 10px; width: 100%; font-weight: bold; cursor: pointer;
         }
-
-        button:active { transform: scale(0.9); }
+        .theme-toggle { width: auto; margin-bottom: 10px; background: #444; }
     </style>
 </head>
-<body>
-
-    <h2 id="header-title">Мои Услуги</h2>
-
-    <div class="swiper">
-        <div class="swiper-wrapper">
-            
-            <div class="swiper-slide">
-                <div class="icon">🚀</div>
-                <h3>Продажа аккаунтов</h3>
-                <p>Телеграм аккаунты с виртуальными номерами</p>
-                <div class="prices">40-400 ₴ | 60-600 ₽ | 1-9 $</div>
-                <button onclick="sendOrder('Аккаунты')">Купить</button>
-            </div>
-
-            <div class="swiper-slide">
-                <div class="icon">🤖</div>
-                <h3>ИИ-Ассистент</h3>
-                <p>Умный бот на базе ChatGPT/Gemini может работать как асистент</p>
-                <div class="prices">800 ₴ | 2000 ₽ | 22 $</div>
-                <button onclick="sendOrder('ИИ-Бот')">Заказать</button>
-            </div>
-
-            <div class="swiper-slide">
-                <div class="icon">💎</div>
-                <h3>Бот-визитка</h3>
-                <p>Лучшее решение для малого бизнеса</p>
-                <div class="prices">250 ₴ | 600 ₽ | 7 $</div>
-                <button onclick="sendOrder('Визитка')">Заказать</button>
-            </div>
-
-            <div class="swiper-slide">
-                <div class="icon">📦</div>
-                <h3>Бот маркетплейс</h3>
-                <p>Маркет плейс на любую тему и любую реализацию</p>
-                <div class="prices">100-30000 ₴ | 170-55000 ₽ | 4-1000 $</div>
-                <button onclick="sendOrder('Бот макркетплей')">Заказать</button>
-            </div>
-
+<body class="dark">
+    <button class="theme-toggle" onclick="toggleTheme()">🌓 Переключить тему</button>
+    
+    <div id="market">
+        <div class="ad-card">
+            <img src="https://via.placeholder.com/300x150" style="width:100%; border-radius:10px;">
+            <h3>Telegram Stars Premium</h3>
+            <p>Моментальное пополнение вашего аккаунта.</p>
+            <h4 style="color: #4CAF50;">1000 Stars</h4>
+            <button onclick="handleAction('buy_stars_1000')">Купить</button>
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <audio id="click-sound" src="https://actions.google.com/sounds/v1/foley/refrigerator_door_close.ogg"></audio>
+
     <script>
         let tg = window.Telegram.WebApp;
         tg.expand();
 
-        // Инициализация карусели
-        const swiper = new Swiper('.swiper', {
-            effect: 'coverflow', // Эффект 3D листания
-            grabCursor: true,
-            centeredSlides: true,
-            slidesPerView: 'auto',
-            coverflowEffect: {
-                rotate: 0,
-                stretch: 0,
-                depth: 100,
-                modifier: 2.5, // Насколько сильно увеличивать центр
-                slideShadows: false,
-            },
-            loop: true,
-        });
-
-        function sendOrder(item) {
-            tg.sendData(item);
+        function toggleTheme() {
+            document.body.classList.toggle('light');
+            playClick();
         }
 
-        // Если хочешь поменять заголовок страницы через URL или скрипт
-        // Например: index.html?title=Услуги
-        const urlParams = new URLSearchParams(window.location.search);
-        if(urlParams.has('title')) {
-            document.getElementById('header-title').innerText = urlParams.get('title');
+        function playClick() {
+            document.getElementById('click-sound').play();
+        }
+
+        function handleAction(action) {
+            playClick();
+            tg.HapticFeedback.impactOccurred('medium'); // Вибрация
+            tg.sendData(action); // Отправка данных боту
+            tg.close(); // Закрыть окно после покупки
         }
     </script>
 </body>
